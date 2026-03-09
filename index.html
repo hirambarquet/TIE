@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Diagnóstico 6° | Taller de Instalaciones Electromecánicas</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --negro: #0a0a0a;
+    --amarillo: #f5c400;
+    --naranja: #e85d04;
+    --gris-oscuro: #1a1a1a;
+    --gris-medio: #2e2e2e;
+    --gris-claro: #555;
+    --blanco: #f0ece0;
+    --verde: #4caf50;
+    --rojo: #e53935;
+    --azul: #1e88e5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── PANTALLA INICIO ─── */
+  #pantalla-inicio {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    background: 
+      repeating-linear-gradient(0deg, transparent, transparent 39px, #1f1f1f 39px, #1f1f1f 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, #1f1f1f 39px, #1f1f1f 40px),
+      var(--negro);
+    text-align: center;
+    position: relative;
+  }
+
+  .badge-materia {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amarillo);
+    border: 1px solid var(--amarillo);
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+  }
+
+  h1.titulo-inicio {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.2rem, 8vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--blanco);
+    margin-bottom: 0.3rem;
+  }
+
+  h1.titulo-inicio span {
+    color: var(--amarillo);
+    display: block;
+  }
+
+  .subtitulo-inicio {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gris-claro);
+    letter-spacing: 0.1em;
+    margin-bottom: 2.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .input-nombre {
+    background: transparent;
+    border: 2px solid var(--gris-medio);
+    border-radius: 0;
+    color: var(--blanco);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    max-width: 340px;
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    text-align: center;
+  }
+  .input-nombre:focus { border-color: var(--amarillo); }
+  .input-nombre::placeholder { color: var(--gris-claro); font-size: 0.85rem; }
+
+  .select-curso {
+    background: var(--gris-oscuro);
+    border: 2px solid var(--gris-medio);
+    border-radius: 0;
+    color: var(--blanco);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    max-width: 340px;
+    margin-bottom: 2rem;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .select-curso:focus { border-color: var(--amarillo); }
+
+  .btn-inicio {
+    background: var(--amarillo);
+    color: var(--negro);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    padding: 0.9rem 2.5rem;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    max-width: 340px;
+    width: 100%;
+  }
+  .btn-inicio:hover { background: var(--naranja); color: var(--blanco); }
+  .btn-inicio:active { transform: scale(0.97); }
+
+  .descripcion-actividades {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 380px;
+  }
+
+  .chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid;
+  }
+  .chip-1 { border-color: var(--azul); color: var(--azul); }
+  .chip-2 { border-color: var(--naranja); color: var(--naranja); }
+  .chip-3 { border-color: var(--verde); color: var(--verde); }
+
+  /* ─── MENÚ DE ACTIVIDADES ─── */
+  #pantalla-menu {
+    display: none;
+    min-height: 100vh;
+    padding: 2rem 1.2rem;
+  }
+
+  .header-app {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--gris-medio);
+    padding-bottom: 1rem;
+  }
+
+  .saludo-header {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gris-claro);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .nombre-header {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    color: var(--amarillo);
+  }
+
+  .progreso-header {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gris-claro);
+    text-align: right;
+  }
+
+  .titulo-menu {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+    color: var(--blanco);
+  }
+
+  .subtitulo-menu {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--gris-claro);
+    margin-bottom: 2rem;
+  }
+
+  .cards-actividades {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .card-actividad {
+    border: 1px solid var(--gris-medio);
+    padding: 1.2rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.15s;
+    background: var(--gris-oscuro);
+  }
+  .card-actividad::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+  .card-actividad.azul::before { background: var(--azul); }
+  .card-actividad.naranja::before { background: var(--naranja); }
+  .card-actividad.verde::before { background: var(--verde); }
+
+  .card-actividad:hover { border-color: var(--amarillo); transform: translateX(4px); }
+  .card-actividad.completada { opacity: 0.5; pointer-events: none; }
+  .card-actividad.completada::after {
+    content: '✓ COMPLETADA';
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--verde);
+    letter-spacing: 0.1em;
+  }
+
+  .num-actividad {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    opacity: 0.2;
+    position: absolute;
+    right: 1rem;
+    top: 0.5rem;
+  }
+
+  .etiqueta-tipo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .azul .etiqueta-tipo { color: var(--azul); }
+  .naranja .etiqueta-tipo { color: var(--naranja); }
+  .verde .etiqueta-tipo { color: var(--verde); }
+
+  .nombre-actividad {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .desc-actividad {
+    font-size: 0.78rem;
+    color: var(--gris-claro);
+    line-height: 1.4;
+  }
+
+  .duracion-actividad {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gris-claro);
+    margin-top: 0.7rem;
+  }
+
+  /* ─── PANTALLAS DE ACTIVIDAD ─── */
+  .pantalla-actividad {
+    display: none;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .barra-superior {
+    background: var(--gris-oscuro);
+    border-bottom: 1px solid var(--gris-medio);
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .btn-volver {
+    background: none;
+    border: 1px solid var(--gris-medio);
+    color: var(--blanco);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    transition: border-color 0.2s;
+  }
+  .btn-volver:hover { border-color: var(--amarillo); color: var(--amarillo); }
+
+  .titulo-actividad-barra {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--amarillo);
+  }
+
+  /* TABLERO */
+  .contenido-actividad {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .instruccion-bloque {
+    background: var(--gris-oscuro);
+    border-left: 3px solid var(--azul);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #ccc;
+  }
+
+  .grupo-tema {
+    margin-bottom: 1.8rem;
+  }
+
+  .titulo-grupo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--amarillo);
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--gris-medio);
+  }
+
+  .item-saberes {
+    margin-bottom: 1rem;
+  }
+
+  .label-saber {
+    font-size: 0.82rem;
+    color: var(--blanco);
+    margin-bottom: 0.5rem;
+    display: block;
+    line-height: 1.35;
+  }
+
+  .escala-nivel {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .btn-nivel {
+    flex: 1;
+    padding: 0.55rem 0.2rem;
+    border: 1px solid var(--gris-medio);
+    background: transparent;
+    color: var(--gris-claro);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .btn-nivel.nivel-1.activo { background: #c62828; border-color: #c62828; color: white; }
+  .btn-nivel.nivel-2.activo { background: #e65100; border-color: #e65100; color: white; }
+  .btn-nivel.nivel-3.activo { background: #f9a825; border-color: #f9a825; color: #111; }
+  .btn-nivel.nivel-4.activo { background: #2e7d32; border-color: #2e7d32; color: white; }
+
+  .btn-nivel:hover:not(.activo) { border-color: #666; color: var(--blanco); }
+
+  /* CASO CLÍNICO */
+  .imagen-instalacion {
+    width: 100%;
+    background: var(--gris-medio);
+    border: 1px solid #333;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Diagrama SVG */
+  .svg-instalacion {
+    width: 100%;
+    height: auto;
+  }
+
+  .pregunta-caso {
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-medio);
+    border-left: 3px solid var(--naranja);
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .num-pregunta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--naranja);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .texto-pregunta {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    margin-bottom: 0.8rem;
+    color: var(--blanco);
+  }
+
+  textarea.respuesta-libre {
+    width: 100%;
+    background: var(--negro);
+    border: 1px solid var(--gris-medio);
+    color: var(--blanco);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    padding: 0.7rem;
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea.respuesta-libre:focus { border-color: var(--naranja); }
+  textarea.respuesta-libre::placeholder { color: var(--gris-claro); font-size: 0.75rem; }
+
+  /* TRIVIA */
+  .progreso-trivia {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gris-claro);
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .barra-progreso {
+    height: 3px;
+    background: var(--gris-medio);
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fill-progreso {
+    height: 100%;
+    background: var(--verde);
+    transition: width 0.4s ease;
+  }
+
+  .tarjeta-pregunta {
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-medio);
+    padding: 1.3rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .categoria-pregunta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--verde);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .enunciado-pregunta {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--blanco);
+    font-weight: 500;
+  }
+
+  .opciones-trivia {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .opcion-trivia {
+    background: var(--negro);
+    border: 1px solid var(--gris-medio);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.85rem;
+    color: var(--blanco);
+    text-align: left;
+    width: 100%;
+  }
+  .opcion-trivia:hover:not(:disabled) { border-color: var(--verde); background: #0a1a0a; }
+  .opcion-trivia.correcta { border-color: var(--verde); background: #0a2a0a; color: var(--verde); }
+  .opcion-trivia.incorrecta { border-color: var(--rojo); background: #1a0505; color: #ef9a9a; }
+  .opcion-trivia:disabled { cursor: default; }
+
+  .letra-opcion {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    border: 1px solid currentColor;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0;
+  }
+
+  .feedback-respuesta {
+    background: var(--gris-oscuro);
+    border-left: 3px solid var(--verde);
+    padding: 0.8rem 1rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #ccc;
+    display: none;
+    margin-top: 0.5rem;
+  }
+  .feedback-respuesta.incorrecto { border-color: var(--rojo); }
+
+  .btn-siguiente {
+    background: var(--verde);
+    color: var(--negro);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    padding: 0.8rem 2rem;
+    width: 100%;
+    margin-top: 1rem;
+    cursor: pointer;
+    display: none;
+    transition: opacity 0.2s;
+  }
+  .btn-siguiente:hover { opacity: 0.85; }
+
+  /* RESULTADO TRIVIA */
+  .pantalla-resultado {
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .puntuacion-grande {
+    font-family: 'Oswald', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--amarillo);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .label-puntuacion {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gris-claro);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .mensaje-resultado {
+    font-size: 0.9rem;
+    color: var(--blanco);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* BOTÓN GUARDAR */
+  .btn-guardar {
+    background: transparent;
+    border: 2px solid var(--amarillo);
+    color: var(--amarillo);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.8rem 2rem;
+    width: 100%;
+    max-width: 340px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+  .btn-guardar:hover { background: var(--amarillo); color: var(--negro); }
+
+  .confirmacion-guardado {
+    display: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--verde);
+    letter-spacing: 0.1em;
+    margin-top: 0.8rem;
+  }
+
+  /* RESUMEN FINAL */
+  #pantalla-fin {
+    display: none;
+    padding: 2rem 1.2rem;
+    min-height: 100vh;
+  }
+
+  .titulo-fin {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--amarillo);
+    margin-bottom: 0.3rem;
+  }
+
+  .subtitulo-fin {
+    font-size: 0.82rem;
+    color: var(--gris-claro);
+    margin-bottom: 2rem;
+  }
+
+  .resumen-item {
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-medio);
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .icono-resumen {
+    font-size: 1.5rem;
+    width: 2.5rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .texto-resumen-item strong {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    display: block;
+  }
+
+  .texto-resumen-item span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gris-claro);
+  }
+
+  /* Utilidades */
+  .hidden { display: none !important; }
+
+  @media (min-width: 600px) {
+    .contenido-actividad { max-width: 560px; margin: 0 auto; }
+    #pantalla-menu { max-width: 560px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     PANTALLA 0: INICIO
+════════════════════════════════════════ -->
+<div id="pantalla-inicio">
+  <span class="badge-materia">CPET · 6° Año · 2025</span>
+  <h1 class="titulo-inicio">
+    DIAGNÓSTICO
+  </h1>
+  <p class="subtitulo-titulo" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#666;letter-spacing:0.1em;margin-bottom:2rem;">TALLER DE INSTALACIONES ELECTROMECÁNICAS</p>
+
+  <input type="text" id="input-nombre" class="input-nombre" placeholder="Tu nombre completo" autocomplete="off">
+  <select id="select-curso" class="select-curso">
+    <option value="">— Seleccioná tu curso —</option>
+    <option value="61">6° 1ª</option>
+    <option value="63">6° 3ª</option>
+  </select>
+
+  <button class="btn-inicio" onclick="iniciar()">COMENZAR →</button>
+
+  <div class="descripcion-actividades">
+    <span class="chip chip-1">📊 Tablero de Saberes</span>
+    <span class="chip chip-2">⚠️ Caso Práctico</span>
+    <span class="chip chip-3">⚡ Trivia Reglamentaria</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANTALLA 1: MENÚ
+════════════════════════════════════════ -->
+<div id="pantalla-menu">
+  <div class="header-app">
+    <div>
+      <div class="saludo-header">Bienvenido,</div>
+      <div class="nombre-header" id="display-nombre">—</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:#444;margin-top:0.1rem;" id="display-curso">—</div>
+    </div>
+    <div class="progreso-header" id="display-progreso">0 / 3<br>completadas</div>
+  </div>
+
+  <p class="titulo-menu">Actividades</p>
+  <p class="subtitulo-menu">Completá las 3 actividades en orden. Cada una te lleva ~5 minutos.</p>
+
+  <div class="cards-actividades">
+    <div class="card-actividad azul" id="card-1" onclick="mostrar('pantalla-1')">
+      <span class="num-actividad">01</span>
+      <div class="etiqueta-tipo">Autoevaluación</div>
+      <div class="nombre-actividad">Tablero de Saberes</div>
+      <div class="desc-actividad">Marcá tu nivel en los temas clave de 4° y 5°. Sé honesto: esto no es una nota, es para conocer tus puntos de partida.</div>
+      <div class="duracion-actividad">⏱ ~5 min · Autoevaluación</div>
+    </div>
+
+    <div class="card-actividad naranja" id="card-2" onclick="mostrar('pantalla-2')">
+      <span class="num-actividad">02</span>
+      <div class="etiqueta-tipo">Análisis de Caso</div>
+      <div class="nombre-actividad">Caso: La Instalación Fallida</div>
+      <div class="desc-actividad">Analizá un esquema de instalación eléctrica con problemas. Identificá fallas, violaciones al reglamento y proponé soluciones.</div>
+      <div class="duracion-actividad">⏱ ~8 min · Respuesta abierta</div>
+    </div>
+
+    <div class="card-actividad verde" id="card-3" onclick="mostrar('pantalla-3')">
+      <span class="num-actividad">03</span>
+      <div class="etiqueta-tipo">Quiz Reglamentario</div>
+      <div class="nombre-actividad">Trivia: Normas & Conceptos</div>
+      <div class="desc-actividad">12 preguntas sobre AEA 90364, Ley 19.587, conceptos de electrotecnia y procedimientos de instalación.</div>
+      <div class="duracion-actividad">⏱ ~6 min · Opción múltiple</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANTALLA 2: TABLERO DE SABERES
+════════════════════════════════════════ -->
+<div id="pantalla-1" class="pantalla-actividad">
+  <div class="barra-superior">
+    <button class="btn-volver" onclick="mostrar('pantalla-menu')">← VOLVER</button>
+    <span class="titulo-actividad-barra">Tablero de Saberes</span>
+    <span></span>
+  </div>
+  <div class="contenido-actividad">
+    <div class="instruccion-bloque">
+      Marcá tu nivel real en cada tema. No hay respuestas correctas o incorrectas.<br>
+      <strong style="color:var(--blanco)">1 = No lo recuerdo · 2 = Lo vi pero no lo domino · 3 = Lo entiendo · 4 = Lo puedo explicar</strong>
+    </div>
+
+    <!-- GRUPO 1 -->
+    <div class="grupo-tema">
+      <div class="titulo-grupo">⚡ Electrotecnia (4° y 5°)</div>
+
+      <div class="item-saberes" data-id="ley-ohm">
+        <span class="label-saber">Ley de Ohm y sus aplicaciones en circuitos resistivos</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'ley-ohm',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'ley-ohm',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'ley-ohm',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'ley-ohm',4)">4<br>🟢</button>
+        </div>
+      </div>
+
+      <div class="item-saberes" data-id="potencia">
+        <span class="label-saber">Potencia activa, reactiva y aparente (triángulo de potencias)</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'potencia',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'potencia',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'potencia',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'potencia',4)">4<br>🟢</button>
+        </div>
+      </div>
+
+      <div class="item-saberes" data-id="trifasico">
+        <span class="label-saber">Sistemas trifásicos: tensión de fase vs. línea, conexión estrella/triángulo</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'trifasico',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'trifasico',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'trifasico',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'trifasico',4)">4<br>🟢</button>
+        </div>
+      </div>
+
+      <div class="item-saberes" data-id="factor-potencia">
+        <span class="label-saber">Factor de potencia: qué es, cómo se mejora, consecuencias de un FP bajo</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'factor-potencia',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'factor-potencia',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'factor-potencia',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'factor-potencia',4)">4<br>🟢</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRUPO 2 -->
+    <div class="grupo-tema">
+      <div class="titulo-grupo">🔌 Instalaciones Eléctricas (4° y 5°)</div>
+
+      <div class="item-saberes" data-id="conductores">
+        <span class="label-saber">Selección de conductores: criterio térmico, caída de tensión, cortocircuito</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'conductores',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'conductores',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'conductores',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'conductores',4)">4<br>🟢</button>
+        </div>
+      </div>
+
+      <div class="item-saberes" data-id="protecciones">
+        <span class="label-saber">Protecciones: fusibles, termomagnéticos, diferenciales (ID). Diferencias y usos.</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'protecciones',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'protecciones',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'protecciones',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'protecciones',4)">4<br>🟢</button>
+        </div>
+      </div>
+
+      <div class="item-saberes" data-id="puesta-tierra">
+        <span class="label-saber">Puesta a tierra: propósito, componentes (electrodo PAT, cable, bornes), medición</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'puesta-tierra',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'puesta-tierra',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'puesta-tierra',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'puesta-tierra',4)">4<br>🟢</button>
+        </div>
+      </div>
+
+      <div class="item-saberes" data-id="tablero">
+        <span class="label-saber">Tableros eléctricos: estructura, componentes mínimos según AEA 90364</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'tablero',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'tablero',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'tablero',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'tablero',4)">4<br>🟢</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRUPO 3 -->
+    <div class="grupo-tema">
+      <div class="titulo-grupo">🔧 Habilidades Prácticas</div>
+
+      <div class="item-saberes" data-id="lectura-planos">
+        <span class="label-saber">Lectura de planos y esquemas eléctricos (simbología IRAM)</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'lectura-planos',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'lectura-planos',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'lectura-planos',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'lectura-planos',4)">4<br>🟢</button>
+        </div>
+      </div>
+
+      <div class="item-saberes" data-id="medicion">
+        <span class="label-saber">Uso del multímetro: medición de tensión, corriente, resistencia y continuidad</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'medicion',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'medicion',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'medicion',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'medicion',4)">4<br>🟢</button>
+        </div>
+      </div>
+
+      <div class="item-saberes" data-id="seguridad">
+        <span class="label-saber">Procedimientos de seguridad antes de intervenir una instalación (Ley 19.587)</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'seguridad',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'seguridad',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'seguridad',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'seguridad',4)">4<br>🟢</button>
+        </div>
+      </div>
+
+      <div class="item-saberes" data-id="motores">
+        <span class="label-saber">Motor trifásico de inducción: principio, arranque directo vs. estrella-triángulo</span>
+        <div class="escala-nivel">
+          <button class="btn-nivel nivel-1" onclick="marcarNivel(this,'motores',1)">1<br>🔴</button>
+          <button class="btn-nivel nivel-2" onclick="marcarNivel(this,'motores',2)">2<br>🟠</button>
+          <button class="btn-nivel nivel-3" onclick="marcarNivel(this,'motores',3)">3<br>🟡</button>
+          <button class="btn-nivel nivel-4" onclick="marcarNivel(this,'motores',4)">4<br>🟢</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-guardar" onclick="guardarTablero()">GUARDAR TABLERO →</button>
+    <div class="confirmacion-guardado" id="confirm-tablero">✓ TABLERO GUARDADO — PODÉS VOLVER AL MENÚ</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANTALLA 3: CASO CLÍNICO
+════════════════════════════════════════ -->
+<div id="pantalla-2" class="pantalla-actividad">
+  <div class="barra-superior">
+    <button class="btn-volver" onclick="mostrar('pantalla-menu')">← VOLVER</button>
+    <span class="titulo-actividad-barra">Caso: La Instalación Fallida</span>
+    <span></span>
+  </div>
+  <div class="contenido-actividad">
+    <div class="instruccion-bloque">
+      A continuación se describe una instalación eléctrica real con varios <strong style="color:var(--naranja)">errores y violaciones reglamentarias</strong>. Leé con atención y respondé cada consigna con tus propias palabras.
+    </div>
+
+    <!-- DESCRIPCIÓN DEL CASO -->
+    <div style="background:var(--gris-oscuro);border:1px solid #333;padding:1.2rem;margin-bottom:1.5rem;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--naranja);margin-bottom:0.8rem;">SITUACIÓN</div>
+      <p style="font-size:0.85rem;line-height:1.6;color:#ddd;">
+        Un taller mecánico tiene una instalación eléctrica monofásica con las siguientes características:
+      </p>
+      <ul style="font-size:0.82rem;line-height:1.8;color:#ccc;padding-left:1.2rem;margin-top:0.7rem;">
+        <li>El tablero general tiene un interruptor termomagnético bipolar en la entrada.</li>
+        <li>De ese tablero salen <strong style="color:var(--blanco)">tres circuitos terminales</strong>: iluminación (2.5mm²), tomacorrientes industriales (4mm²) y una soldadora (6mm²).</li>
+        <li>Los tres circuitos comparten <strong style="color:var(--naranja)">un único conductor neutro de 2.5mm²</strong> que vuelve al tablero.</li>
+        <li><strong style="color:var(--naranja)">No hay interruptor diferencial</strong> en ningún circuito.</li>
+        <li>La puesta a tierra consiste en un <strong style="color:var(--naranja)">clavo de acero de 40cm de largo</strong> conectado con alambre galvanizado, con una resistencia medida de <strong style="color:var(--naranja)">58 ohm</strong>.</li>
+        <li>Los conductores de fase son rojos en todos los circuitos, sin distinción.</li>
+        <li>La soldadora de 380V está conectada a una toma de 220V con un adaptador.</li>
+        <li>El tablero no tiene tapa y está a 30cm del piso.</li>
+      </ul>
+    </div>
+
+    <!-- PREGUNTAS -->
+    <div class="pregunta-caso">
+      <div class="num-pregunta">CONSIGNA 01</div>
+      <p class="texto-pregunta">Identificá al menos <strong>4 errores o incumplimientos reglamentarios</strong> en la instalación descripta. Para cada uno, indicá brevemente qué norma o criterio se viola.</p>
+      <textarea class="respuesta-libre" id="resp-caso-1" placeholder="Ej: Error 1 — El neutro compartido entre circuitos viola... porque...&#10;Error 2 — ..."></textarea>
+    </div>
+
+    <div class="pregunta-caso">
+      <div class="num-pregunta">CONSIGNA 02</div>
+      <p class="texto-pregunta">La resistencia de la puesta a tierra es de 58 ohm. ¿Qué valor máximo exige la reglamentación argentina? ¿Qué consecuencias puede tener ese valor elevado en caso de falla?</p>
+      <textarea class="respuesta-libre" id="resp-caso-2" placeholder="El valor máximo según AEA / decreto..."></textarea>
+    </div>
+
+    <div class="pregunta-caso">
+      <div class="num-pregunta">CONSIGNA 03</div>
+      <p class="texto-pregunta">Si tuvieras que intervenir esta instalación para corregirla, describí los <strong>3 primeros pasos</strong> que harías antes de tocar cualquier conductor, desde el punto de vista de la seguridad.</p>
+      <textarea class="respuesta-libre" id="resp-caso-3" placeholder="Paso 1: ...&#10;Paso 2: ...&#10;Paso 3: ..."></textarea>
+    </div>
+
+    <div class="pregunta-caso">
+      <div class="num-pregunta">CONSIGNA 04 · PARA PENSAR</div>
+      <p class="texto-pregunta">¿Por qué la ausencia del interruptor diferencial es especialmente peligrosa en un taller con maquinaria y superficies metálicas? Explicalo con tus palabras.</p>
+      <textarea class="respuesta-libre" id="resp-caso-4" placeholder="En un taller con superficies metálicas..."></textarea>
+    </div>
+
+    <button class="btn-guardar" style="border-color:var(--naranja);color:var(--naranja);" onclick="guardarCaso()">GUARDAR RESPUESTAS →</button>
+    <div class="confirmacion-guardado" id="confirm-caso">✓ RESPUESTAS GUARDADAS — PODÉS VOLVER AL MENÚ</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANTALLA 4: TRIVIA
+════════════════════════════════════════ -->
+<div id="pantalla-3" class="pantalla-actividad">
+  <div class="barra-superior">
+    <button class="btn-volver" onclick="mostrar('pantalla-menu')">← VOLVER</button>
+    <span class="titulo-actividad-barra">Trivia Reglamentaria</span>
+    <span id="contador-trivia" style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:#666;">1/12</span>
+  </div>
+  <div class="contenido-actividad">
+    <div class="progreso-trivia">
+      <span id="label-progreso">Pregunta 1 de 12</span>
+      <span id="puntaje-trivia" style="color:var(--verde);">0 correctas</span>
+    </div>
+    <div class="barra-progreso">
+      <div class="fill-progreso" id="fill-trivia" style="width:8%"></div>
+    </div>
+
+    <div id="zona-trivia">
+      <!-- se renderiza por JS -->
+    </div>
+
+    <button class="btn-siguiente" id="btn-sig" onclick="siguientePregunta()">SIGUIENTE →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANTALLA 5: FIN
+════════════════════════════════════════ -->
+<div id="pantalla-fin">
+  <div style="background:var(--gris-oscuro);border-bottom:1px solid var(--gris-medio);padding:1rem 1.2rem;display:flex;align-items:center;gap:0.8rem;">
+    <span style="font-family:'Oswald',sans-serif;font-size:1.1rem;color:var(--amarillo);text-transform:uppercase;">Diagnóstico completado</span>
+  </div>
+  <div style="padding:1.5rem 1.2rem;">
+    <div class="titulo-fin">¡Listo!</div>
+    <p class="subtitulo-fin">Completaste las 3 actividades de diagnóstico. Tu profe va a revisar tus respuestas.</p>
+
+    <div id="resumen-fin"></div>
+
+    <div style="margin-top:1.5rem;background:var(--gris-oscuro);border:1px solid var(--gris-medio);padding:1rem;border-left:3px solid var(--amarillo);">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--amarillo);margin-bottom:0.5rem;">PARA EL DOCENTE</div>
+      <div id="datos-exportacion" style="font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:#888;line-height:1.7;word-break:break-all;"></div>
+    </div>
+
+    <button class="btn-guardar" style="margin-top:1rem;" onclick="copiarResumen()">COPIAR RESUMEN</button>
+    <div class="confirmacion-guardado" id="confirm-copia">✓ COPIADO AL PORTAPAPELES</div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════
+// DATOS GLOBALES
+// ═══════════════════════════════
+const estado = {
+  nombre: '',
+  curso: '',
+  saberes: {},
+  casosRespuestas: {},
+  triviaScore: 0,
+  triviaRespuestas: [],
+  completadas: { tablero: false, caso: false, trivia: false }
+};
+
+// ─── PREGUNTAS TRIVIA ───
+const preguntas = [
+  {
+    cat: 'Reglamentación AEA',
+    texto: '¿Cuál es el nombre completo del reglamento que regula las instalaciones eléctricas en baja tensión en Argentina?',
+    opciones: ['Decreto 351/79', 'AEA 90364', 'IRAM 2183', 'Ley 24.557'],
+    correcta: 1,
+    feedback: 'Reglamento AEA 90364 es el Reglamento para la Ejecución de Instalaciones Eléctricas en Inmuebles, adoptado por ENRE y las distribuidoras.'
+  },
+  {
+    cat: 'Seguridad eléctrica',
+    texto: '¿Cuál es el valor máximo de resistencia de puesta a tierra que exige la reglamentación argentina para instalaciones de baja tensión en general?',
+    opciones: ['10 Ω', '25 Ω', '40 Ω', '100 Ω'],
+    correcta: 2,
+    feedback: 'La AEA 90364 establece que la resistencia de puesta a tierra no debe superar los 40 Ω. Para protecciones diferenciales de alta sensibilidad puede exigirse aun menos.'
+  },
+  {
+    cat: 'Electrotecnia',
+    texto: 'En un sistema trifásico equilibrado en estrella, la relación entre la tensión de línea (UL) y la tensión de fase (UF) es:',
+    opciones: ['UL = UF', 'UL = UF × √2', 'UL = UF × √3', 'UL = UF / √3'],
+    correcta: 2,
+    feedback: 'En sistema trifásico equilibrado en estrella: UL = UF × √3 ≈ 1.732 × UF. Por eso en Argentina con UF = 220V, UL ≈ 380V.'
+  },
+  {
+    cat: 'Protecciones',
+    texto: '¿Qué dispositivo protege contra corrientes de fuga (contacto indirecto) que no necesariamente activan un termomagnético?',
+    opciones: ['Fusible NH', 'Interruptor termomagnético (IA)', 'Interruptor diferencial (ID)', 'Varistor'],
+    correcta: 2,
+    feedback: 'El interruptor diferencial (ID) detecta la diferencia entre la corriente que entra y la que sale. Si hay fuga a tierra, actúa aunque la corriente sea pequeña (ej. 30mA).'
+  },
+  {
+    cat: 'Conductores',
+    texto: 'Según el código de colores de la AEA, ¿qué color corresponde al conductor de protección (tierra)?',
+    opciones: ['Negro', 'Rojo', 'Azul', 'Verde-amarillo'],
+    correcta: 3,
+    feedback: 'El conductor de protección (PE) se identifica con el bicolor verde-amarillo en toda la instalación. El neutro se identifica con azul claro.'
+  },
+  {
+    cat: 'Potencia',
+    texto: 'Un motor tiene una potencia activa de 15 kW y una potencia aparente de 20 kVA. ¿Cuál es su factor de potencia?',
+    opciones: ['0,55', '0,65', '0,75', '0,85'],
+    correcta: 2,
+    feedback: 'FP = P / S = 15 kW / 20 kVA = 0,75. Un factor de potencia bajo implica mayor corriente circulante, mayor caída de tensión y más pérdidas.'
+  },
+  {
+    cat: 'Seguridad laboral',
+    texto: '¿Qué establece la Ley 19.587 de Higiene y Seguridad en el Trabajo respecto a los trabajos eléctricos?',
+    opciones: [
+      'Los equipos eléctricos no requieren protección especial en talleres',
+      'Obliga a implementar medidas de seguridad para proteger a los trabajadores de riesgos eléctricos',
+      'Solo aplica a instalaciones de alta tensión',
+      'La seguridad eléctrica es responsabilidad exclusiva del empleado'
+    ],
+    correcta: 1,
+    feedback: 'La Ley 19.587 y su Decreto 351/79 obligan a adoptar medidas preventivas para evitar accidentes eléctricos, incluyendo el uso de EPP y procedimientos de trabajo seguro.'
+  },
+  {
+    cat: 'Instalaciones',
+    texto: 'En una instalación trifásica, ¿por qué es incorrecto compartir un único conductor neutro entre circuitos de distintas fases protegidos por interruptores diferenciales independientes?',
+    opciones: [
+      'Porque el neutro compartido aumenta la resistencia de la instalación',
+      'Porque al abrir un diferencial, el neutro sigue energizado desde otros circuitos, anulando la protección',
+      'Porque el AEA prohíbe el color azul en los neutros compartidos',
+      'No hay ningún problema si el neutro tiene sección suficiente'
+    ],
+    correcta: 1,
+    feedback: 'Un neutro compartido entre circuitos de distintos diferenciales hace que al abrir uno, el neutro quede energizado por los otros circuitos activos, dejando sin protección real al circuito "apagado".'
+  },
+  {
+    cat: 'Electrotecnia',
+    texto: '¿Qué significa que un motor eléctrico tenga un factor de potencia inductivo (cosφ < 1)?',
+    opciones: [
+      'Consume potencia reactiva capacitiva',
+      'Genera potencia activa hacia la red',
+      'Demanda potencia reactiva inductiva además de potencia activa',
+      'No puede funcionar sin compensación'
+    ],
+    correcta: 2,
+    feedback: 'Los motores (cargas inductivas) consumen potencia reactiva inductiva (Q). Esto provoca que la corriente se desfase respecto a la tensión, aumentando la corriente total necesaria.'
+  },
+  {
+    cat: 'Instalaciones',
+    texto: '¿Qué verificación es OBLIGATORIA antes de conectar una carga a una instalación existente?',
+    opciones: [
+      'Verificar el voltaje con el equipo conectado',
+      'Verificar con el multímetro que hay tensión en los bornes antes de conectar',
+      'Verificar ausencia de tensión, continuidad de tierra y que la protección es adecuada para la carga',
+      'Verificar solo que el interruptor esté en OFF'
+    ],
+    correcta: 2,
+    feedback: 'Antes de conectar una carga se deben verificar: ausencia de tensión (con telurímetro), integridad de la puesta a tierra, y que la protección existente (calibre, sensibilidad) sea adecuada para la potencia de la nueva carga.'
+  },
+  {
+    cat: 'Tableros',
+    texto: '¿Qué función cumple el interruptor principal (general) en un tablero eléctrico de distribución?',
+    opciones: [
+      'Proteger cada circuito individualmente contra sobrecargas',
+      'Permitir la desconexión total de la instalación y proteger contra cortocircuito en la acometida',
+      'Regular la tensión de entrada a los circuitos derivados',
+      'Medir el consumo total de la instalación'
+    ],
+    correcta: 1,
+    feedback: 'El interruptor general (IA) permite desconectar toda la instalación para mantenimiento y protege la acometida contra cortocircuito. No reemplaza las protecciones individuales de cada circuito.'
+  },
+  {
+    cat: 'Reglamentación AEA',
+    texto: '¿A qué altura mínima del piso deben instalarse los tableros eléctricos accesibles en locales donde trabajan personas, según la buena práctica y reglamentación?',
+    opciones: [
+      'No hay requisito de altura',
+      'Al menos a 0,60 m del piso',
+      'Al menos a 1,20 m del piso',
+      'Al menos a 2,00 m del piso'
+    ],
+    correcta: 2,
+    feedback: 'Los tableros deben ubicarse a una altura accesible pero segura. La altura recomendada es de 1,20 m como mínimo, para evitar accidentes por contacto accidental y facilitar la operación de los interruptores.'
+  }
+];
+
+// ═══════════════════════════════
+// NAVEGACIÓN
+// ═══════════════════════════════
+function mostrar(id) {
+  document.getElementById('pantalla-inicio').style.display = 'none';
+  document.getElementById('pantalla-menu').style.display = 'none';
+  document.getElementById('pantalla-1').style.display = 'none';
+  document.getElementById('pantalla-2').style.display = 'none';
+  document.getElementById('pantalla-3').style.display = 'none';
+  document.getElementById('pantalla-fin').style.display = 'none';
+
+  const el = document.getElementById(id);
+  if (el) { el.style.display = 'block'; window.scrollTo(0,0); }
+}
+
+function iniciar() {
+  const nombre = document.getElementById('input-nombre').value.trim();
+  const curso = document.getElementById('select-curso').value;
+  if (!nombre) { alert('Por favor, escribí tu nombre.'); return; }
+  if (!curso) { alert('Seleccioná tu curso.'); return; }
+  estado.nombre = nombre;
+  estado.curso = curso;
+  document.getElementById('display-nombre').textContent = nombre;
+  document.getElementById('display-curso').textContent = '6° ' + curso + ' — Taller de Instalaciones Electromecánicas';
+  mostrar('pantalla-menu');
+  renderizarTrivia();
+}
+
+// ═══════════════════════════════
+// TABLERO DE SABERES
+// ═══════════════════════════════
+function marcarNivel(btn, id, nivel) {
+  const container = btn.closest('.escala-nivel');
+  container.querySelectorAll('.btn-nivel').forEach(b => {
+    b.classList.remove('activo');
+  });
+  btn.classList.add('activo');
+  estado.saberes[id] = nivel;
+}
+
+function guardarTablero() {
+  const total = 12;
+  const marcados = Object.keys(estado.saberes).length;
+  if (marcados < total) {
+    alert(`Faltan ${total - marcados} temas por calificar. Completá todos antes de guardar.`);
+    return;
+  }
+  estado.completadas.tablero = true;
+  document.getElementById('confirm-tablero').style.display = 'block';
+  document.getElementById('card-1').classList.add('completada');
+  actualizarProgreso();
+  verificarFin();
+}
+
+// ═══════════════════════════════
+// CASO CLÍNICO
+// ═══════════════════════════════
+function guardarCaso() {
+  const ids = ['resp-caso-1','resp-caso-2','resp-caso-3','resp-caso-4'];
+  for (let id of ids) {
+    if (document.getElementById(id).value.trim().length < 10) {
+      alert('Por favor respondé todas las consignas antes de guardar.');
+      return;
+    }
+  }
+  ids.forEach(id => {
+    estado.casosRespuestas[id] = document.getElementById(id).value.trim();
+  });
+  estado.completadas.caso = true;
+  document.getElementById('confirm-caso').style.display = 'block';
+  document.getElementById('card-2').classList.add('completada');
+  actualizarProgreso();
+  verificarFin();
+}
+
+// ═══════════════════════════════
+// TRIVIA
+// ═══════════════════════════════
+let preguntaActual = 0;
+let respondida = false;
+
+function renderizarTrivia() {
+  preguntaActual = 0;
+  estado.triviaScore = 0;
+  estado.triviaRespuestas = [];
+  mostrarPregunta();
+}
+
+function mostrarPregunta() {
+  if (preguntaActual >= preguntas.length) {
+    mostrarResultadoTrivia();
+    return;
+  }
+  respondida = false;
+  const p = preguntas[preguntaActual];
+  const pct = Math.round(((preguntaActual) / preguntas.length) * 100);
+
+  document.getElementById('fill-trivia').style.width = pct + '%';
+  document.getElementById('label-progreso').textContent = `Pregunta ${preguntaActual + 1} de ${preguntas.length}`;
+  document.getElementById('puntaje-trivia').textContent = `${estado.triviaScore} correctas`;
+  document.getElementById('contador-trivia').textContent = `${preguntaActual + 1}/${preguntas.length}`;
+
+  const letras = ['A','B','C','D'];
+  let html = `
+    <div class="tarjeta-pregunta">
+      <div class="categoria-pregunta">${p.cat}</div>
+      <div class="enunciado-pregunta">${p.texto}</div>
+    </div>
+    <div class="opciones-trivia">
+  `;
+  p.opciones.forEach((op, i) => {
+    html += `
+      <button class="opcion-trivia" onclick="responder(${i})" id="op-${i}">
+        <span class="letra-opcion">${letras[i]}</span>
+        <span>${op}</span>
+      </button>
+    `;
+  });
+  html += `</div>`;
+  html += `<div class="feedback-respuesta" id="feedback-trivia">${p.feedback}</div>`;
+
+  document.getElementById('zona-trivia').innerHTML = html;
+  document.getElementById('btn-sig').style.display = 'none';
+}
+
+function responder(idx) {
+  if (respondida) return;
+  respondida = true;
+  const p = preguntas[preguntaActual];
+  const correcto = idx === p.correcta;
+  if (correcto) estado.triviaScore++;
+  estado.triviaRespuestas.push({ preg: preguntaActual, resp: idx, correcto });
+
+  document.querySelectorAll('.opcion-trivia').forEach((b, i) => {
+    b.disabled = true;
+    if (i === p.correcta) b.classList.add('correcta');
+    else if (i === idx && !correcto) b.classList.add('incorrecta');
+  });
+
+  const fb = document.getElementById('feedback-trivia');
+  fb.style.display = 'block';
+  if (!correcto) fb.classList.add('incorrecto');
+
+  document.getElementById('puntaje-trivia').textContent = `${estado.triviaScore} correctas`;
+  document.getElementById('btn-sig').style.display = 'block';
+  document.getElementById('btn-sig').textContent = preguntaActual < preguntas.length - 1 ? 'SIGUIENTE →' : 'VER RESULTADO →';
+}
+
+function siguientePregunta() {
+  preguntaActual++;
+  mostrarPregunta();
+}
+
+function mostrarResultadoTrivia() {
+  const pct = Math.round((estado.triviaScore / preguntas.length) * 100);
+  let mensaje = '';
+  if (pct >= 80) mensaje = 'Muy buen nivel de base. Vas a poder profundizar bien los contenidos de 6°.';
+  else if (pct >= 55) mensaje = 'Hay conceptos que ya manejás, y otros que vamos a repasar juntos este año.';
+  else mensaje = 'No te preocupes, para eso estamos. Vamos a trabajar juntos para afianzar estos temas.';
+
+  document.getElementById('zona-trivia').innerHTML = `
+    <div class="pantalla-resultado">
+      <div class="puntuacion-grande">${estado.triviaScore}/${preguntas.length}</div>
+      <div class="label-puntuacion">Respuestas correctas · ${pct}%</div>
+      <div class="mensaje-resultado">${mensaje}</div>
+    </div>
+  `;
+  document.getElementById('btn-sig').style.display = 'none';
+  document.getElementById('fill-trivia').style.width = '100%';
+
+  estado.triviaScore = estado.triviaScore;
+  estado.completadas.trivia = true;
+  document.getElementById('card-3').classList.add('completada');
+  actualizarProgreso();
+  verificarFin();
+}
+
+// ═══════════════════════════════
+// PROGRESO Y FIN
+// ═══════════════════════════════
+function actualizarProgreso() {
+  const n = Object.values(estado.completadas).filter(Boolean).length;
+  document.getElementById('display-progreso').innerHTML = `${n} / 3<br>completadas`;
+}
+
+function verificarFin() {
+  const todas = Object.values(estado.completadas).every(Boolean);
+  if (todas) {
+    setTimeout(() => {
+      mostrarPantallafin();
+    }, 1200);
+  }
+}
+
+function mostrarPantallafin() {
+  // Calcular promedio tablero
+  const vals = Object.values(estado.saberes);
+  const prom = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) : '—';
+
+  document.getElementById('resumen-fin').innerHTML = `
+    <div class="resumen-item">
+      <div class="icono-resumen">📊</div>
+      <div class="texto-resumen-item">
+        <strong>Tablero de Saberes</strong>
+        <span>Promedio de nivel: ${prom} / 4</span>
+      </div>
+    </div>
+    <div class="resumen-item">
+      <div class="icono-resumen">⚠️</div>
+      <div class="texto-resumen-item">
+        <strong>Análisis de Caso</strong>
+        <span>4 consignas respondidas</span>
+      </div>
+    </div>
+    <div class="resumen-item">
+      <div class="icono-resumen">⚡</div>
+      <div class="texto-resumen-item">
+        <strong>Trivia Reglamentaria</strong>
+        <span>${estado.triviaScore} / ${preguntas.length} correctas (${Math.round(estado.triviaScore/preguntas.length*100)}%)</span>
+      </div>
+    </div>
+  `;
+
+  // Exportación para el docente
+  const export_data = {
+    alumno: estado.nombre,
+    curso: estado.curso,
+    fecha: new Date().toLocaleString('es-AR'),
+    tablero: estado.saberes,
+    promedioTablero: prom,
+    caso: estado.casosRespuestas,
+    trivia: { score: estado.triviaScore, total: preguntas.length, respuestas: estado.triviaRespuestas }
+  };
+  document.getElementById('datos-exportacion').textContent = JSON.stringify(export_data, null, 2);
+
+  mostrar('pantalla-fin');
+}
+
+function copiarResumen() {
+  const datos = document.getElementById('datos-exportacion').textContent;
+
+  // Método 1: API moderna (requiere HTTPS)
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(datos).then(() => {
+      document.getElementById('confirm-copia').style.display = 'block';
+    }).catch(() => copiarFallback(datos));
+  } else {
+    copiarFallback(datos);
+  }
+}
+
+function copiarFallback(texto) {
+  // Método 2: textarea + execCommand (funciona en móviles sin HTTPS)
+  const textarea = document.createElement('textarea');
+  textarea.value = texto;
+  textarea.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px;';
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  // iOS necesita setSelectionRange
+  textarea.setSelectionRange(0, textarea.value.length);
+  try {
+    const ok = document.execCommand('copy');
+    document.getElementById('confirm-copia').style.display = 'block';
+    if (!ok) throw new Error();
+  } catch (e) {
+    // Método 3: mostrar el texto en un prompt para que lo copien manualmente
+    prompt('Copiá este texto y pegalo en Classroom:', texto);
+  }
+  document.body.removeChild(textarea);
+}
+</script>
+</body>
+</html>
